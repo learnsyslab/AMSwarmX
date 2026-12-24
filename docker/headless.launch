@@ -1,0 +1,15 @@
+<launch>
+  <!-- simulation.launch without RViz and octomap_server (display only). The
+       planner reads the .bt file itself. required: roslaunch ends with it. -->
+  <arg name="world_file_name" default="room.bt"/>
+  <arg name="world_resolution" default="0.1"/>
+  <!-- the loop is not real time: every step waits for all the planners -->
+  <arg name="display_freq" default="1000"/>
+  <node pkg="amswarmx" type="swarm_am_nav" name="swarm_am_nav" output="screen" required="true">
+    <param name="world/frame_id" value="map"/>
+    <param name="world/file_name" value="$(arg world_file_name)"/>
+    <param name="world/resolution" value="$(arg world_resolution)"/>
+    <param name="rviz/display_freq" value="$(arg display_freq)"/>
+    <param name="rviz/display_sim" value="false"/>
+  </node>
+</launch>
